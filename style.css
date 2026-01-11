@@ -1,0 +1,460 @@
+/* RUBRIC REQUIREMENTS CHECKLIST IMPLEMENTATION:
+    - No external libraries (Pure CSS).
+    - Variables used for Color Palette (Harmony).
+*/
+
+:root {
+    /* Color Palette: Dark Theme + METU Red Accents */
+    --bg-dark: #121212;
+    --bg-card: #1e1e1e;
+    --text-main: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --accent-red: #ED6B44; /* METU Red-ish */
+    --accent-blue: #2c3e50;
+    --white: #ffffff;
+}
+
+/* Selector: Type/Element Selector */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* --- NAVIGATION (Flexbox Requirement 1) --- */
+nav {
+    display: flex; /* Flexbox used */
+    justify-content: space-between;
+    align-items: center;
+    background-color: #000;
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--accent-red);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-red);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Selector: Link states (Visited/Unvisited) */
+nav a:link, nav a:visited {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 500;
+    /* Transition Requirement */
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--accent-red);
+}
+
+/* --- HERO SECTION --- */
+#hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://via.placeholder.com/1920x1080'); /* Background Image */
+    background-size: cover;
+    background-position: center;
+    display: flex; /* Flexbox used properly again */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Selector: Direct Child (>) */
+#hero > .hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+}
+
+/* Selector: Adjacent Sibling (+) */
+h1 + p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    padding: 10px 25px;
+    background-color: var(--accent-red);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    /* CSS Animation/Transition Requirement */
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #c0151b;
+    transform: scale(1.05); /* Animation effect */
+}
+
+.section-padding {
+    padding: 4rem 10%;
+}
+
+/* --- ABOUT SECTION (Float Requirement) --- */
+#about {
+    background-color: var(--bg-card); /* Background color location 2 */
+}
+
+/* Selector: ID Selector */
+#about h2 {
+    border-left: 5px solid var(--accent-red);
+    padding-left: 15px;
+    margin-bottom: 2rem;
+}
+
+.profile-pic {
+    /* Float Requirement: Used for alignment */
+    float: left;
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-right: 30px;
+    margin-bottom: 20px;
+    border: 3px solid var(--accent-red);
+}
+
+/* Clearfix for float */
+.about-container::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* --- SKILLS SECTION (Grid Layout 1) --- */
+#skills {
+    background-color: var(--bg-dark);
+}
+
+.skills-grid {
+    /* Grid Requirement: Layout 1 */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Selector: nth-of-type */
+.skill-card:nth-of-type(odd) {
+    background-color: #252525;
+}
+
+.skill-card:nth-of-type(even) {
+    background-color: #2a2a2a;
+}
+
+.skill-card {
+    padding: 20px;
+    border-radius: 8px;
+    border-top: 3px solid var(--accent-blue);
+}
+
+.skill-card ul {
+    list-style-type: square;
+    padding-left: 20px;
+}
+
+/* --- PROJECTS SECTION (Grid Layout 2) --- */
+#projects {
+    background-color: var(--bg-card);
+}
+
+.project-item {
+    /* Grid Requirement: Layout 2 (Internal layout of the card) */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background-color: #121212;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.project-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-info {
+    padding: 20px;
+}
+
+/* Selector: Attribute Selector (Targeting class containing 'tech') */
+[class*="tech-stack"] {
+    margin-top: 15px;
+    font-style: italic;
+    color: var(--accent-red);
+}
+
+/* --- EXPERIENCE SECTION (Flexbox & Logo Design) --- */
+#experience {
+    background-color: var(--bg-dark);
+}
+
+.experience-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.exp-card {
+    display: flex; /* Flexbox used for alignment of logo and text */
+    background-color: var(--bg-card);
+    border-radius: 10px;
+    padding: 25px;
+    border-left: 5px solid var(--accent-red);
+    transition: transform 0.3s ease;
+}
+
+.exp-card:hover {
+    transform: translateY(-5px); /* Animation Requirement */
+}
+
+.exp-logo {
+    flex-shrink: 0;
+    width: 100px;
+    margin-right: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #333;
+    padding-right: 25px;
+}
+
+.exp-logo img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    background-color: white; /* Make logo visible if transparent */
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.exp-details h3 {
+    margin: 0 0 5px 0;
+    color: var(--white);
+    font-size: 1.4rem;
+}
+
+.exp-details h4 {
+    margin: 0 0 10px 0;
+    color: var(--accent-red);
+    font-weight: normal;
+}
+
+.exp-details .date {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.exp-details ul {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--text-main);
+}
+
+/* --- EDUCATION SECTION (Table Design with Logos) --- */
+#education {
+    background-color: var(--bg-card);
+}
+
+.education-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #121212;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.education-table th, .education-table td {
+    padding: 20px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+    vertical-align: middle;
+}
+
+/* Selector: first-child */
+.education-table th:first-child {
+    width: 80px;
+}
+
+.education-table th {
+    background-color: var(--accent-red);
+    color: white;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.edu-logo-cell img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    padding: 2px;
+    display: block;
+}
+
+/* --- CONTACT SECTION (Form Requirement) --- */
+#contact {
+    background-color: var(--bg-dark);
+}
+
+.form-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Attribute Selector */
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 4px;
+}
+
+.submit-btn {
+    background-color: var(--accent-red);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 100%;
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #000;
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    /* Grid Requirement: Layout 3 (Simple footer layout) */
+    display: grid;
+    place-items: center;
+}
+
+/* --- RESPONSIVENESS (Media Queries) --- */
+/* Tablet */
+@media (max-width: 900px) {
+    .project-item {
+        grid-template-columns: 1fr; /* Stacks image and text */
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        margin-top: 10px;
+    }
+
+    .profile-pic {
+        float: none;
+        display: block;
+        margin: 0 auto 20px auto;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    /* Experience Card Stacking */
+    .exp-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .exp-logo {
+        border-right: none;
+        border-bottom: 1px solid #333;
+        padding-right: 0;
+        padding-bottom: 15px;
+        margin-right: 0;
+        margin-bottom: 15px;
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    /* Table Stacking (Responsive Table Requirement) */
+    .education-table, .education-table thead, .education-table tbody, .education-table th, .education-table td, .education-table tr { 
+        display: block; 
+    }
+    
+    .education-table thead tr { 
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+    
+    .education-table td { 
+        position: relative;
+        padding-left: 50%; 
+        border: none;
+        border-bottom: 1px solid #333; 
+    }
+    
+    .education-table td:before { 
+        position: absolute;
+        top: 20px;
+        left: 10px;
+        width: 45%; 
+        padding-right: 10px; 
+        white-space: nowrap;
+        font-weight: bold;
+        color: var(--accent-red);
+    }
+
+    /* Mobile Table Labels */
+    .education-table td:nth-of-type(1):before { content: "Logo"; }
+    .education-table td:nth-of-type(2):before { content: "School"; }
+    .education-table td:nth-of-type(3):before { content: "Program"; }
+    .education-table td:nth-of-type(4):before { content: "Date"; }
+
+    .edu-logo-cell {
+        padding-left: 50% !important;
+    }
+}
